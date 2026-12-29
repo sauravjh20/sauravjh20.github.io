@@ -1,3 +1,885 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", "Montserrat Local", Arial, sans-serif;
+    background: #f6f6f6;
+    color: #555f6b;
+}
+
+/* WRAPPER */
+.page-wrapper {
+    min-height: 100vh;
+}
+
+/* ===================== */
+/* FIXED SIDEBAR */
+/* ===================== */
+
+.sidebar {
+    width: 290px;
+    background: #3BA4D8;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    z-index: 1;
+
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar-top {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-bottom: 8px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Profile portrait */
+.profile-pic img,
+.profile-pic .image-fallback {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    display: block;
+}
+
+.sidebar-name {
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.sidebar-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* NAVIGATION */
+.sidebar-nav {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sidebar-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px;
+    letter-spacing: 1.3px;
+}
+
+.sidebar-nav a:hover {
+    opacity: 0.85;
+}
+
+.sidebar-social {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    justify-content: center;
+    align-items: center;
+
+    gap: 9px;
+    padding: 0;
+}
+
+.sidebar-social a {
+    width: 34px;
+    height: 34px;
+    background: #3a424c;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 16px;
+}
+
+.sidebar-social a:hover {
+    background: #4b5563;
+}
+
+/* FOOTER */
+.sidebar-footer {
+    font-size: 11px;
+    opacity: 0.8;
+    text-align: center;
+    margin-top: 22px;
+}
+
+/* ===================== */
+/* RIGHT CONTENT */
+/* ===================== */
+.content {
+    margin-left: 290px;
+    padding: 60px clamp(32px, 5.86vw, 80px);
+}
+
+/* HERO */
+.hero-name {
+    font-size: clamp(32px, calc(6.7vw - 23px), 64px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    white-space: normal;
+}
+
+.hero-name span {
+    color: #3BA4D8;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    margin-top: 5px;
+    color: #5b6470;
+}
+
+/* HERO CONTACT LINE */
+.hero-contact {
+    font-size: 15px;
+    margin: 10px 0 12px 0;
+    color: #5b6470;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.hero-contact span {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 6px;
+    margin: 0 25px 8px 0;
+}
+
+.hero-contact i {
+    color: #3BA4D8;
+    font-size: 16px;
+}
+
+.hero-contact a {
+    color: #3BA4D8;
+    text-decoration: none;
+}
+
+.hero-contact a:hover {
+    opacity: 0.8;
+}
+
+.hero-resume {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 2px solid #3BA4D8;
+    color: #3BA4D8;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.hero-resume:hover {
+    background: #3BA4D8;
+    color: white;
+}
+
+/* SECTIONS */
+
+.countries-lived {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.countries-lived strong {
+    margin-right: 8px;
+}
+
+.countries-lived span {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 4px;
+    margin-right: 10px;
+    vertical-align: baseline;
+}
+
+.countries-lived img {
+    width: 20px;
+    height: 14px;
+    display: block;
+    object-fit: contain;
+    border-radius: 3px;
+    border: none;
+}
+
+.section {
+    margin: 60px 0;
+}
+
+.section-title {
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: #3BA4D8;
+    font-weight: 800;
+}
+
+.section p {
+    margin-bottom: 12px;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* EXPERIENCE */
+.item {
+    margin-bottom: 22px;
+}
+
+.item-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.item-header h4 {
+    font-size: 16px;
+}
+
+.item-meta {
+    color: #8492a6;
+    font-size: 13px;
+    text-align: right;
+}
+
+.item ul {
+    margin-left: 20px;
+    line-height: 1.7;
+}
+
+/* ===================== */
+/* EXPERIENCE SECTION (with logos, like education) */
+/* ===================== */
+
+.exp-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.exp-logo img {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    border-radius: 8px;
+}
+
+.exp-main {
+    min-width: 0;
+}
+
+.exp-main h4 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.exp-company {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.exp-list {
+    margin-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.exp-dates {
+    min-width: 150px;
+    text-align: right;
+    font-size: 13px;
+    color: #3BA4D8;
+    font-weight: 600;
+}
+
+/* ===================== */
+/* DEVICON SKILL GRID */
+/* ===================== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.skill-card i {
+    display: block;
+    font-size: 46px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.section .skill-card p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ===================== */
+/* EDUCATION SECTION */
+/* ===================== */
+
+.edu-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.edu-logo img {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+
+    mix-blend-mode: multiply;
+
+    border-radius: 8px;
+}
+
+.edu-main {
+    min-width: 0;
+}
+
+.edu-main h4 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.edu-degree {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.edu-location {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #666;
+}
+
+.edu-subtitle {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.edu-list {
+    margin-left: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.edu-dates {
+    min-width: 130px;
+    text-align: right;
+    font-size: 13px;
+    color: #3BA4D8;
+    font-weight: 600;
+}
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+
+/* *************  MOBILE / TABLET (<= 900px)  ************* */
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 100%;
+        position: relative;
+        height: auto;
+        overflow-y: visible;
+    }
+
+    .sidebar-top {
+        gap: 4px;
+    }
+
+    .profile-pic img,
+.profile-pic .image-fallback {
+        width: 130px;
+        height: 130px;
+    }
+
+    .sidebar-nav a {
+        padding: 4px 0;
+        margin: 2px 0;
+    }
+
+    .sidebar-social {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar-social a {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 24px;
+        padding-bottom: 24px;
+        gap: 10px;
+    }
+
+    .sidebar-footer {
+        margin-top: 8px;
+        font-size: 11px;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 40px 20px;
+        width: 100%;
+    }
+
+    .content-inner {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .hero-name {
+        font-size: clamp(28px, 8vw, 40px);
+        white-space: normal;
+    }
+
+    .edu-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .edu-dates {
+        text-align: left;
+        margin-top: 6px;
+    }
+
+    .exp-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .exp-dates {
+        text-align: left;
+        margin-top: 6px;
+    }
+
+    .exp-logo img {
+        width: 100px;
+        margin-bottom: 10px;
+    }
+}
+
+/* Short-height laptops/desktops (like 1366x768) */
+@media (min-width: 901px) and (max-height: 800px) {
+
+    .sidebar {
+        padding: 18px 18px;
+    }
+
+    .profile-pic img,
+.profile-pic .image-fallback {
+        width: 160px;
+        height: 160px;
+    }
+
+    .sidebar-nav a {
+        font-size: 13px;
+        padding: 4px 0;
+        margin: 1px 0;
+    }
+
+    .sidebar-bottom {
+        padding-bottom: 20px;
+    }
+}
+
+/* Extra compression for VERY short screens (phone in desktop mode) */
+@media (min-width: 901px) and (max-height: 650px) {
+
+  .sidebar {
+    padding: 14px 16px;
+  }
+
+  .profile-pic img,
+.profile-pic .image-fallback {
+    width: 160px;
+    height: 160px;
+  }
+
+  .sidebar-name {
+    font-size: 18px;
+  }
+
+  .sidebar-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .sidebar-nav a {
+    font-size: 12px;
+    padding: 3px 0;
+    margin: 0;
+  }
+
+  .sidebar-social a {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .sidebar-bottom {
+    padding-bottom: 8px;
+  }
+
+  .sidebar-footer {
+    margin-top: 4px;
+  }
+}
+
+/* Same template, with explicit link, fallback and keyboard states. */
+@font-face {
+    font-family: "Montserrat Local";
+    src: url("fonts/montserrat-regular.woff") format("woff");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Montserrat Local";
+    src: url("fonts/montserrat-bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+.skip {
+    position: fixed;
+    left: 12px;
+    top: -80px;
+    z-index: 10;
+    background: white;
+    padding: 10px 15px;
+    color: #185681;
+}
+.skip:focus { top: 10px; }
+a:focus-visible { outline: 3px solid #263b4b; outline-offset: 4px; }
+.sidebar a:focus-visible { outline-color: white; }
+.sidebar-top, .sidebar-bottom { flex: none; }
+.sidebar-nav a { position: relative; }
+.sidebar-nav a::before {
+    content: "";
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    left: -6px;
+    background: currentColor;
+    transform: scaleY(0);
+    border-radius: 2px;
+}
+.sidebar-nav a[aria-current]::before { transform: scaleY(1); }
+.sidebar-social a { text-decoration: none; }
+.exp-dates span, .edu-dates span { display: block; line-height: 1.6; }
+.exp-dates, .edu-dates { flex-shrink: 0; }
+.exp-logo, .edu-logo { flex-shrink: 0; width: 145px; }
+.exp-logo img, .edu-logo img { display: block; max-width: 100%; }
+.section { scroll-margin-top: 32px; }
+.section a, .hero-contact a {
+    color: #12749f;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.section a:hover, .hero-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.section .exp-company, .section .edu-degree, .section .edu-location, .section .edu-subtitle {
+    font-size: 13px;
+    color: #656b74;
+    margin-bottom: 7px;
+}
+.section .edu-subtitle { margin-top: 10px; margin-bottom: 2px; }
+.exp-list li + li { margin-top: 6px; }
+.item-meta { flex-shrink: 0; font-weight: 600; }
+.item-header { align-items: baseline; margin-bottom: 5px; }
+#contact strong { margin-right: 6px; }
+#contact { margin-bottom: 0; }
+.profile-pic .image-fallback {
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: white;
+    font-weight: 800;
+}
+.exp-logo .image-fallback, .edu-logo .image-fallback {
+    display: inline-block;
+    padding: 8px 0;
+    max-width: 100%;
+    font-size: 14px;
+    letter-spacing: -.35px;
+    color: #536574;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+.countries-lived .image-fallback { margin: 0; line-height: 1; }
+i.text-icon::before {
+    content: attr(data-symbol);
+    font-family: "Montserrat", "Montserrat Local", Arial, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+.sidebar-social i.text-icon { font-size: 13px; }
+.skill-card i.text-icon::before { color: var(--ink); font-size: 0.7em; }
+.section .item-header h4 { line-height: 1.4; }
+.exp-main strong, .item strong, .edu-list strong { font-weight: 700; }
+@media (min-width: 901px) and (max-width: 1199px) {
+    .content { padding: 46px 32px; }
+    .exp-entry, .edu-entry { column-gap: 19px; }
+    .exp-logo, .edu-logo { width: 105px; }
+    .exp-dates, .edu-dates { min-width: 0; font-size: 12px; }
+    .hero-contact span { margin-right: 18px; }
+    .exp-main h4, .edu-main h4 { font-size: 16px; }
+}
+@media (min-width: 901px) and (max-height: 610px) {
+    .profile-pic img, .profile-pic .image-fallback { width: 108px; height: 108px; }
+    .sidebar-bottom { padding-top: 14px; }
+}
+@media (max-width: 900px) {
+    .sidebar { min-height: 0; }
+    .sidebar-nav a { padding: 6px; }
+    .sidebar-bottom { padding-bottom: 6px; }
+    .hero-contact span { margin-right: 15px; }
+    .exp-entry, .edu-entry { margin-bottom: 38px; }
+    .exp-logo { width: 105px; }
+    .exp-logo img { margin: 0; }
+    .exp-dates, .edu-dates { margin-top: 0; }
+    .exp-dates span, .edu-dates span { display: inline; }
+    .exp-dates span + span::before { content: " · "; }
+    .section { margin: 46px 0; }
+    .sidebar-nav a::before { display: none; }
+}
+@media (max-width: 600px) {
+    .sidebar-social { gap: 9px; }
+    .hero-name { letter-spacing: 1.5px; }
+    .hero-contact span { margin-right: 0; }
+    .hero-contact { flex-direction: column; align-items: flex-start; }
+    .hero-subtitle { line-height: 1.45; font-size: 16px; }
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .skill-card { padding: 16px 6px; }
+    .item-header { grid-template-columns: 1fr; gap: 5px; }
+    .item-meta { text-align: left; }
+    .countries-lived strong { display: block; }
+    .countries-lived span { margin-right: 5px; }
+    .countries-lived { font-size: 14px; }
+    .section p { overflow-wrap: anywhere; }
+    .exp-dates span { display: block; }
+    .exp-dates span + span::before { content: ""; }
+}
+
+/* Replay when a row re-enters from either edge. Only move the painted
+   content, never the sizes, margins or positions used by the template. */
+@media screen and (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .motion-in {
+        --travel: 35px;
+        --tilt: -15deg;
+        --curve: cubic-bezier(.2,.75,.21,1);
+        animation: row-in 820ms var(--curve) var(--wait, 0ms) backwards;
+    }
+    .motion-in.from-above { --travel: -35px; --tilt: 15deg; }
+
+    /* The title sweeps across, then the original blue surname settles. */
+    .hero-name.motion-in {
+        animation: name-in 1050ms var(--curve) var(--wait) backwards;
+    }
+    .hero-name.motion-in span {
+        animation: name-accent 1150ms ease-out var(--wait) backwards;
+    }
+    .section-title.motion-in {
+        position: relative;
+        animation: heading-in 860ms var(--curve) var(--wait) backwards;
+    }
+    .section-title.motion-in::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        height: 3px;
+        width: 100px;
+        background: currentColor;
+        pointer-events: none;
+        opacity: 0;
+        transform-origin: left;
+        animation: draw-line 1120ms ease-in-out var(--wait) backwards;
+    }
+    .exp-logo.motion-in, .edu-logo.motion-in {
+        transform-origin: center 35px;
+        animation: stamp-in 920ms var(--curve) var(--wait) backwards;
+    }
+    .item.motion-in {
+        animation: project-in 900ms var(--curve) var(--wait) backwards;
+    }
+    .item.motion-in .item-meta {
+        animation: link-in 780ms var(--curve) calc(var(--wait) + 145ms) backwards;
+    }
+
+    /* A wave across each row, with a short reflection over the tile. */
+    .skill-card.motion-in {
+        position: relative;
+        animation: tile-in 890ms var(--curve) var(--wait) backwards;
+    }
+    .skill-card.motion-in::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(112deg, transparent 38%, rgba(59,164,216,.15) 48%, rgba(255,255,255,.68) 52%, transparent 62%);
+        background-size: 280% 100%;
+        animation: reflection 880ms ease-in-out calc(var(--wait) + 110ms) backwards;
+    }
+    .skill-card.motion-in i {
+        animation: icon-in 800ms ease-out calc(var(--wait) + 65ms) backwards;
+    }
+
+    .profile-pic { position: relative; }
+    .profile-pic.portrait-in {
+        animation: portrait-in 1000ms cubic-bezier(.2,.75,.21,1) backwards;
+    }
+    .profile-pic::after {
+        content: "";
+        position: absolute;
+        top: -1px; left: -1px; bottom: -1px; right: -1px;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        box-shadow: 0 0 0 2px rgba(255,255,255,.85);
+        animation: halo 930ms ease-out;
+    }
+    .profile-pic.sweep-alt::after { animation-name: halo-alt; }
+    .sidebar-nav a::before, .sidebar-nav a, .sidebar-social a,
+    .skill-card i, .hero-resume, .item-meta a {
+        transition: transform 310ms cubic-bezier(.18,.85,.29,1.35), background-color 240ms, color 240ms, opacity 200ms, box-shadow 280ms;
+    }
+    .sidebar-nav a[aria-current]::before { animation: mark-in 580ms ease-out; }
+    .hero-resume { position: relative; }
+    .hero-resume::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55), transparent 65%);
+        background-size: 300% 100%;
+        pointer-events: none;
+        opacity: 0;
+    }
+    .hero-resume:hover::after, .hero-resume:focus-visible::after { animation: reflection 740ms ease-out; }
+    .motion-in:focus-within { animation: none; }
+    @media (hover: hover) and (pointer: fine) {
+        .sidebar-nav a:hover { transform: translateX(7px); }
+        .sidebar-social a:hover { transform: translateY(-5px) scale(1.10); }
+        .hero-resume:hover { transform: translateY(-3px); box-shadow: 0 7px 16px rgba(27,129,181,.22); }
+        .skill-card:hover { transform: translateY(-7px); box-shadow: 0 12px 22px rgba(32,94,126,.16); }
+        .skill-card:hover i { transform: scale(1.16) rotate(-4deg); }
+    }
+
+    @keyframes row-in {
+        from { opacity: .08; transform: translate3d(0, var(--travel), 0); }
+        to   { opacity: 1; transform: none; }
+    }
+    @keyframes name-in {
+        0%   { opacity: .15; transform: translate3d(-18px, var(--travel), 0); clip-path: inset(0 96% 0 0); }
+        80%  { opacity: 1; clip-path: inset(0 -2% 0 0); }
+        100% { transform: none; clip-path: inset(0 -2% 0 0); }
+    }
+    @keyframes name-accent {
+        0%, 28% { color: #555f6b; }
+        58% { color: #75d4fa; }
+        100% { color: #3BA4D8; }
+    }
+    @keyframes heading-in {
+        from { opacity: 0; transform: translate3d(-40px, 0, 0); }
+        70%  { opacity: 1; transform: translate3d(3px, 0, 0); }
+        to   { transform: none; }
+    }
+    @keyframes draw-line {
+        0%   { opacity: 0; transform: scaleX(0); }
+        45%, 62% { opacity: .95; transform: scaleX(1); }
+        100% { opacity: 0; transform: translateX(95%) scaleX(.05); }
+    }
+    @keyframes stamp-in {
+        from { opacity: .12; transform: translateY(var(--travel)) rotate(-6deg) scale(.68); }
+        67% { opacity: 1; transform: scale(1.045); }
+        to { transform: none; }
+    }
+    @keyframes project-in {
+        from { opacity: .06; transform: translate3d(-16px, var(--travel), 0) scale(.985); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes link-in {
+        from { opacity: 0; transform: translateX(-24px); }
+        to { opacity: 1; transform: none; }
+    }
+    @keyframes tile-in {
+        0%   { opacity: .03; transform: perspective(650px) translateY(var(--travel)) rotateX(var(--tilt)) scale(.78); }
+        65%  { opacity: 1; transform: perspective(650px) scale(1.035); }
         100% { opacity: 1; transform: none; }
     }
     @keyframes icon-in {
